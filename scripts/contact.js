@@ -9,8 +9,8 @@ const contactList=[{
     id:2,
     icon: "fa-solid fa-envelope",
     name:" E-Mail",
-    value: "sumaiyagohar638@gmail.com",
-    href:"mailto:sumaiyagohar638@gmail.com"
+    value: "sumaiyagohar111@gmail.com",
+    href:"mailto:sumaiyagohar111@gmail.com"
 
 },{
     id:3,

@@ -80,6 +80,7 @@ aside h2{
 .pathway-list::-webkit-scrollbar
 {
     width: 5px;
+    
 
 }
 .skill-list{
@@ -100,7 +101,9 @@ aside h2{
 {
     background: var(--brown);
     border-radius: 10px;
+    
 }
+
 .experience-box{
     display: flex;
     flex-direction: column;
@@ -111,10 +114,12 @@ aside h2{
     cursor:pointer;
     background-color: var(--secondary);
     transition: all linear 0.3s;
+    
 }
 .experience-box:hover, .skill-box:hover {
     border-color: var(--darkBrown);
     box-shadow: 5px 5px 5px var(--disabled);
+
 }
 
 
@@ -165,12 +170,47 @@ aside h2{
     font-weight: 800;
 
 }
-.info-box{
+/* About Me Info Cards */
+.info-box {
     display: grid;
+    gap: 0.4rem;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-color: var(--secondary);
+    cursor: pointer;
+    animation: fadeUp 0.4s ease backwards;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.info-box span:first-child{
-    color: var(--secondary);
+
+.info-box:hover {
+    border-color: var(--darkBrown);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px var(--disabled);
 }
+
+.info-box span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--darkBrown);
+}
+
+/* Icon ka base + transition */
+.info-box span:first-child i {
+    color: var(--brown);
+    font-size: 1.2rem;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Card hover par icon zoom + halka rotate */
+.info-box:hover span:first-child i {
+    transform: scale(1.25) rotate(8deg);
+    color: var(--darkBrown);
+}
+
+
 .pathway-list {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
@@ -266,3 +306,134 @@ aside h2{
     }
     
 }
+/* ================= ANIMATION KEYFRAMES ================= */
+
+/* 1. Neeche se upar fade-in (Section aur Tab switch ke liye) */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Left se slide-in (Sidebar ke liye) */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 3. Halka pop/scale effect (Skill boxes ke liye) */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ================= APPLYING ANIMATIONS ================= */
+
+/* Section open hone par smooth entry */
+#about.content.active {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+/* Sidebar left side se slide kare */
+.sidebar {
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+/* Jab bhi koi naya tab active ho, smoothly fade-up ho */
+.tab-content.active {
+    animation: fadeUp 0.5s ease forwards;
+}
+
+/* Tabs par hover & click (active) ka smooth effect */
+.sidebar .tabs span {
+    transition: all 0.3s ease;
+}
+
+.sidebar .tabs span:hover {
+    transform: translateX(6px); /* Hover karne par halka right slide */
+}
+
+.tab.active {
+    transform: translateX(6px);
+}
+
+/* Cards (Experience, Education, Pathway) par hover lift effect */
+.experience-box,
+.pathway-item {
+    animation: fadeUp 0.5s ease backwards;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-box:hover,
+.pathway-item:hover {
+    transform: translateY(-5px); /* Hover par card upar uthega */
+    box-shadow: 0 8px 18px var(--disabled);
+}
+
+/* Skill boxes ke liye pop-in + hover zoom */
+.skill-box {
+    animation: popIn 0.4s ease backwards;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-box img {
+    transition: transform 0.3s ease;
+}
+
+.skill-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 15px var(--disabled);
+}
+
+.skill-box:hover img {
+    transform: scale(1.15); /* Icon halka zoom hoga */
+}
+
+/* Info boxes stagger fade-in */
+.info-box {
+    animation: fadeUp 0.4s ease backwards;
+}
+
+/* Chota stagger delay taake items ek-ek karke aayein */
+.experience-box:nth-child(1),
+.pathway-item:nth-child(1),
+.skill-box:nth-child(1),
+.info-box:nth-child(1) { animation-delay: 0.05s; }
+
+.experience-box:nth-child(2),
+.pathway-item:nth-child(2),
+.skill-box:nth-child(2),
+.info-box:nth-child(2) { animation-delay: 0.12s; }
+
+.experience-box:nth-child(3),
+.pathway-item:nth-child(3),
+.skill-box:nth-child(3),
+.info-box:nth-child(3) { animation-delay: 0.19s; }
+
+.experience-box:nth-child(4),
+.pathway-item:nth-child(4),
+.skill-box:nth-child(4),
+.info-box:nth-child(4) { animation-delay: 0.26s; }
+
+.skill-box:nth-child(5),
+.info-box:nth-child(5) { animation-delay: 0.33s; }
+
+.skill-box:nth-child(6),
+.info-box:nth-child(6) { animation-delay: 0.40s; }

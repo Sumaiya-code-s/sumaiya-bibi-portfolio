@@ -167,24 +167,29 @@ aboutTabs.forEach((tab) => {
         const myInfo=document.querySelector(".my-info");
         const infoList=[{
             id:1,
+            icon:"fa-solid fa-user",
             key: "Name: ",
             value: "Sumaiya Bibi",
         },{
             id:2,
+            icon:"fa-solid fa-user-graduate",
             key: "Field: ",
             value: "Computer Science",
 
         },{
             id:3,
+            icon:"fa-solid fa-globe",
             key: "Country: ",
             value: "Pakistan",
         },{
             id:4,
+            icon:"fa-solid fa-envelope",
             key: "Email: ",
             value: "sumaiyagohar638@gmail.com",
 
         },{
             id:5,
+            icon:"fa-solid fa-language",
             key: "Language: ",
             value: "Urdu and English",
         },];
@@ -192,6 +197,7 @@ aboutTabs.forEach((tab) => {
             return`
             <div class="info-box" key="${ele?.id}">
 
+            <span><i class="${ele?.icon}"></i></span>
             <span>${ele?.key}</span>
             <span>${ele?.value}</span>
             

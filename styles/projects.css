@@ -1,15 +1,31 @@
 #projects.content.active {
+    position: relative;
     width: 100%;
     margin: 2rem auto;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
+    animation: projectsFadeUp 0.45s ease forwards;
+}
+
+/* Header + button alignment */
+.projects-top,
+#projects.content.active:has(.projects-footer) {
+    position: relative;
+}
+
+.projects-top {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
 }
 
 .projects-header {
-    text-align: center;
+    text-align: left;
     max-width: 650px;
-    margin: 0 auto;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
@@ -17,6 +33,7 @@
 
 .projects-header h2 {
     font-size: 2rem;
+    text-align: left;
 }
 
 .projects-header h2 span {
@@ -26,37 +43,45 @@
 .projects-header p {
     font-size: 1.3rem;
     line-height: 1.6;
-    text-align: justify;
-    
+    text-align: left;
 }
+
 .projects-footer {
-    margin-top: 2rem;
+    margin-top: 0;
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    flex-shrink: 0;
 }
 
 .projects-footer .btn {
+    width: auto;
+    max-width: none;
+    min-width: fit-content;
+    padding: 0.9rem 1.6rem;
+    border-radius: 50px;
     text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
-
 
 .projects-list {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     gap: 2rem;
     padding: 0.5rem;
+    align-items: start;
 }
 
 .project-card {
     background: var(--secondary);
     border: 2px solid transparent;
-    border-radius: 10px;
-    padding: 1.5rem;
+    border-radius: 14px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.2rem;
-    transition: all linear 0.3s;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     cursor: pointer;
 }
 
@@ -66,14 +91,82 @@
     transform: translateY(-4px);
 }
 
+.project-thumb {
+    margin: 1rem 1rem 0;
+    border-radius: 10px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--primary);
+}
+
+.project-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-thumb img {
+    transform: scale(1.04);
+}
+
+.project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.1rem 1.35rem 1rem;
+}
+
 .project-card h3 {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
+    color: var(--darkBrown);
+}
+
+.toggle-hint {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--darkBrown);
+    padding: 0.32rem 0.65rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Click-to-expand details */
+.project-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.project-card.open .project-details {
+    grid-template-rows: 1fr;
+}
+
+.project-details-inner {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1.35rem;
+    opacity: 0;
+    transition: opacity 0.25s ease, padding-bottom 0.35s ease;
+}
+
+.project-card.open .project-details-inner {
+    padding-bottom: 1.35rem;
+    opacity: 1;
+    transition-delay: 0.08s;
 }
 
 .project-card p {
     font-size: 1rem;
     text-align: justify;
     line-height: 1.5;
+    color: var(--darkBrown);
 }
 
 .project-tech {
@@ -94,7 +187,7 @@
 .project-links {
     display: flex;
     gap: 1rem;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
 }
 
 .project-links a {
@@ -105,7 +198,7 @@
     border: 2px solid var(--darkBrown);
     padding: 0.45rem 1rem;
     border-radius: 5px;
-    transition: all linear 0.3s;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .project-links a:hover {
@@ -113,10 +206,41 @@
     color: #fff;
 }
 
+@keyframes projectsFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media screen and (width >= 768px) {
+    .projects-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    /* Works even without .projects-top wrapper in index.html */
+    #projects.content.active .projects-footer {
+        position: absolute;
+        top: 0.4rem;
+        right: 0.5rem;
+        margin-top: 0;
+    }
+
+    .projects-header {
+        padding-right: 17rem;
+    }
+
     .projects-list {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .projects-header h2 {
         font-size: 2.3rem;
     }
